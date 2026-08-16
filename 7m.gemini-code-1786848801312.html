@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HEALTHIVISOR Institute — Virtual Well-Being Assistant</title>
+  <style>
+    :root {
+      --primary: #2a6f97;
+      --primary-dark: #014f86;
+      --accent: #61a5c2;
+      --saffron: #E65100; /* Strong Saffron */
+      --bg-light: #f8f9fa;
+      --card-bg: #ffffff;
+      --text: #2b2d42;
+      --text-muted: #5c677d;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      color: var(--text);
+      background-color: var(--bg-light);
+      line-height: 1.6;
+    }
+
+    /* Brand Styling */
+    .brand-h {
+      color: var(--saffron);
+      font-weight: 800;
+    }
+    .brand-i {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    /* Header & Logo Container */
+    header {
+      background: var(--card-bg);
+      text-align: center;
+      padding: 1.5rem 1rem 0.5rem 1rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .logo {
+      max-width: 180px;
+      height: auto;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Navigation */
+    nav {
+      background: var(--primary-dark);
+      padding: 0.8rem;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    nav button {
+      background: transparent;
+      border: none;
+      color: white;
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin: 0 8px;
+      cursor: pointer;
+      padding: 8px 16px;
+      border-radius: 20px;
+      transition: background 0.2s ease;
+    }
+    nav button:hover, nav button.active-btn {
+      background: var(--primary);
+    }
+
+    /* Layout Containers */
+    .container {
+      max-width: 950px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+    
+    .page {
+      display: none;
+    }
+    .page.active {
+      display: block;
+    }
+
+    /* Typography & Headers */
+    h1 { margin-bottom: 0.2rem; }
+    h2 { color: var(--primary); margin-top: 1.5rem; }
+    p.subtitle { color: var(--text-muted); font-size: 1.15rem; margin-bottom: 1.5rem; }
+
+    /* Non-Profit Badge */
+    .nonprofit-badge {
+      display: inline-block;
+      background-color: #e2e8f0;
+      color: var(--primary-dark);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-bottom: 1.5rem;
+    }
+
+    /* SVG Graphics & Clickable Card Styling */
+    .graphic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.5rem;
+      margin: 1.5rem 0 2rem 0;
+      text-align: center;
+    }
+    .graphic-link {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .graphic-card {
+      background: var(--card-bg);
+      padding: 1.5rem;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+    .graphic-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 12px -2px rgba(0, 0, 0, 0.1);
+      border-color: var(--accent);
+    }
+    .graphic-card svg {
+      width: 50px;
+      height: 50px;
+      fill: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+    .graphic-card h4 {
+      margin: 0.5rem 0 0 0;
+      color: var(--primary-dark);
+    }
+    .search-hint {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      display: block;
+    }
+
+    /* Pillar List */
+    .pillar-item {
+      background: var(--card-bg);
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+    }
+    .pillar-item h3 { margin-top: 0; color: var(--primary); }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--card-bg);
+      padding: 1.5rem;
+      border-radius: 8px;
+      border-left: 4px solid var(--primary);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    }
+    .card h3 { margin-top: 0; color: var(--primary-dark); }
+
+    /* Tags & Badges */
+    .tag-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 1rem;
+    }
+    .tag {
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    /* Disclaimer Box */
+    .disclaimer-box {
+      background: #fef3c7;
+      border-left: 4px solid #f59e0b;
+      padding: 1rem;
+      margin: 2rem 0;
+      border-radius: 4px;
+      font-size: 0.95rem;
+    }
+
+    /* Contact Display Box */
+    .contact-card {
+      background: var(--card-bg);
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 2.5rem;
+      margin-top: 1.5rem;
+      text-align: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    }
+    .email-display {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: var(--primary-dark);
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 12px 24px;
+      background: #e0f2fe;
+      border-radius: 6px;
+    }
+
+    /* Mobile Small Screen Optimizations */
+    @media (max-width: 600px) {
+      nav button {
+        font-size: 0.9rem;
+        padding: 6px 10px;
+        margin: 0 2px;
+      }
+      .container {
+        padding: 0 1rem;
+        margin: 1rem auto;
+      }
+      .contact-card {
+        padding: 1.5rem 1rem;
+      }
+      .email-display {
+        font-size: 1.1rem;
+        padding: 10px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Logo Header -->
+  <header>
+    <img src="logo.png" alt="HEALTHIVISOR Institute Logo" class="logo">
+  </header>
+
+  <!-- Navigation -->
+  <nav>
+    <button id="btn-pillars" class="active-btn" onclick="switchPage('pillars')">Pillars</button>
+    <button id="btn-about" onclick="switchPage('about')">About Us</button>
+    <button id="btn-contact" onclick="switchPage('contact')">Contact Us</button>
+  </nav>
+
+  <div class="container">
+
+    <!-- PAGE 1: PILLARS -->
+    <div id="pillars" class="page active">
+      <h1><span class="brand-h">HEALTHIVISOR</span> <span class="brand-i">Institute</span></h1>
+      <p class="subtitle">Clarity and confidence for lifelong well-being.</p>
+
+      <h2>Our Core Pillars</h2>
+
+      <!-- 4 Icons / Links Grid -->
+      <div class="graphic-grid">
+        <a href="https://www.google.com/search?q=healthy+physical+activities+and+wellness" target="_blank" class="graphic-link">
+          <div class="graphic-card">
+            <svg viewBox="0 0 24 24"><path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.8l1.8-.9z"/></svg>
+            <h4>Healthy Activities</h4>
+            <span class="search-hint">🔍 Search Topic</span>
+          </div>
+        </a>
+
+        <a href="https://www.google.com/search?q=nutritious+food+and+preventive+health" target="_blank" class="graphic-link">
+          <div class="graphic-card">
+            <svg viewBox="0 0 24 24"><path d="M20 10c0 4.41-3.59 8-8 8s-8-3.59-8-8c0-3.04 1.7-5.69 4.19-7 0-.01.01-.01.01-.02.43-.22.9-.38 1.4-.48.79-.16 1.62-.1 2.4.18C13 2.1 14 1 15 1c.55 0 1 .45 1 1 0 1.25-.76 2.32-1.84 2.78C18.23 5.92 20 7.77 20 10z"/></svg>
+            <h4>Nutritious Food</h4>
+            <span class="search-hint">🔍 Search Topic</span>
+          </div>
+        </a>
+
+        <a href="https://www.google.com/search?q=connected+health+gadgets+and+wellness+trackers" target="_blank" class="graphic-link">
+          <div class="graphic-card">
+            <svg viewBox="0 0 24 24"><path d="M15 3H9V1h6v2zm0 18H9v2h6v-2zm2-16H7c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-5 11c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z"/></svg>
+            <h4>Connected Gadgets</h4>
+            <span class="search-hint">🔍 Search Topic</span>
+          </div>
+        </a>
+
+        <a href="https://www.google.com/search?q=responsible+AI+in+preventive+health+and+wellness" target="_blank" class="graphic-link">
+          <div class="graphic-card">
+            <svg viewBox="0 0 24 24"><path d="M12 2L9.19 8.63 2 12l7.19 3.37L12 22l2.81-6.63L22 12l-7.19-3.37L12 2z"/></svg>
+            <h4>Responsible AI</h4>
+            <span class="search-hint">🔍 Search Topic</span>
+          </div>
+        </a>
+      </div>
+
+      <h2>Our Guiding Pathways</h2>
+
+      <div class="pillar-item">
+        <h3>Empowerment Through Insight</h3>
+        <p>We equip individuals and families with clear, actionable understanding so they can make informed choices about their well-being. Our role is to illuminate, not dictate.</p>
+      </div>
+
+      <div class="pillar-item">
+        <h3>Technology With Human Oversight</h3>
+        <p>We unite advanced technology and responsible AI with qualified human expertise to ensure accuracy, safety, and trust. Humans remain in the loop where judgment and empathy matter.</p>
+      </div>
+
+      <div class="pillar-item">
+        <h3>Preventive, Lifelong Support</h3>
+        <p>We focus on proactive, preventive well-being across every stage of life. Our support grows with families, helping them stay ahead rather than react.</p>
+      </div>
+
+      <div class="pillar-item">
+        <h3>Confidentiality and Ethical Responsibility</h3>
+        <p>We protect user privacy with uncompromising standards. Every interaction is grounded in confidentiality, transparency, and ethical use of data.</p>
+      </div>
+
+      <div class="pillar-item">
+        <h3>Accessible and Affordable Guidance</h3>
+        <p>We believe well-being support should be within reach for every family. Our solutions are designed to be cost-effective, intuitive, and inclusive.</p>
+      </div>
+    </div>
+
+    <!-- PAGE 2: ABOUT US -->
+    <div id="about" class="page">
+      <h1>About <span class="brand-h">HEALTHIVISOR</span> <span class="brand-i">Institute</span></h1>
+      <p class="subtitle">Smart technology, guided by human expertise.</p>
+      
+      <div class="nonprofit-badge">
+        A California Non Profit and exempt under IRC section 501 (c)(3)
+      </div>
+
+      <!-- Vision First -->
+      <div class="card">
+        <h3>Our Vision</h3>
+        <p>To be the trusted virtual assistant that empowers every person to navigate lifelong well-being with clarity and confidence.</p>
+      </div>
+
+      <!-- Mission Second -->
+      <div class="card" style="margin-top: 1rem;">
+        <h3>Our Mission</h3>
+        <p>To deliver affordable, confidential, and preventive virtual health support for families. By combining advanced technology and responsible AI with qualified human oversight, we provide reliable guidance and tools that help individuals make informed choices, strengthen long-term well-being, and move toward better health outcomes that truly matter.</p>
+      </div>
+
+      <h2>Focus Areas & Educational Tools</h2>
+      <p>We help you understand your options through preventive, educational tools designed for daily life:</p>
+      
+      <div class="tag-container">
+        <span class="tag">AI-enabled well-being tools</span>
+        <span class="tag">Digital mental-wellness support</span>
+        <span class="tag">Preventive mental-health education</span>
+        <span class="tag">Stress-management & resilience tools</span>
+        <span class="tag">AI-guided self-reflection</span>
+        <span class="tag">Family well-being education</span>
+        <span class="tag">Wellness check-ins</span>
+        <span class="tag">Mood tracking</span>
+        <span class="tag">Guided journaling</span>
+        <span class="tag">Behavioral nudges</span>
+        <span class="tag">Mindfulness exercises</span>
+        <span class="tag">Resource navigation</span>
+      </div>
+
+      <div class="disclaimer-box">
+        <strong>Important Educational Notice:</strong> <span class="brand-h">HEALTHIVISOR</span> <span class="brand-i">Institute</span> tools are designed to be educational, supportive, preventive, and wellness-oriented. Our services and AI companions are intended to promote healthy habits and self-reflection, and are <strong>not a substitute for professional therapy or medical diagnosis</strong>.
+      </div>
+    </div>
+
+    <!-- PAGE 3: CONTACT US -->
+    <div id="contact" class="page">
+      <h1>Contact Us</h1>
+      <p class="subtitle">Your well-being is a lifelong path — we walk with you.</p>
+
+      <div class="contact-card">
+        <h2>Get in Touch</h2>
+        <p>For inquiries, community partnerships, or information about our educational tools, please reach out to us via email:</p>
+        <a href="mailto:contact@healthivisor.org" class="email-display">contact@healthivisor.org</a>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function switchPage(pageId) {
+      document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+      document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active-btn'));
+      
+      document.getElementById(pageId).classList.add('active');
+      document.getElementById(`btn-${pageId}`).classList.add('active-btn');
+    }
+  </script>
+
+</body>
+</html>

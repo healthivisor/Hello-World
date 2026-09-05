@@ -25,6 +25,27 @@
       line-height: 1.6;
     }
 
+    /* Fixed Floating Donate Button (Top Right) */
+    .floating-donate-btn {
+      position: fixed;
+      top: 15px;
+      right: 20px;
+      z-index: 2000;
+      background-color: var(--saffron);
+      color: #ffffff;
+      padding: 10px 22px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 25px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+    .floating-donate-btn:hover {
+      background-color: #c74300;
+      transform: translateY(-2px);
+    }
+
     /* Brand Styling */
     .brand-h {
       color: var(--saffron);
@@ -41,6 +62,7 @@
       text-align: center;
       padding: 1.5rem 1rem 0.5rem 1rem;
       border-bottom: 1px solid #e2e8f0;
+      position: relative;
     }
     .logo {
       max-width: 180px;
@@ -219,6 +241,12 @@
 
     /* Mobile Small Screen Optimizations */
     @media (max-width: 600px) {
+      .floating-donate-btn {
+        top: 10px;
+        right: 10px;
+        font-size: 0.85rem;
+        padding: 6px 14px;
+      }
       nav button {
         font-size: 0.9rem;
         padding: 6px 10px;
@@ -240,6 +268,9 @@
 </head>
 <body>
 
+  <!-- Floating Top-Right Donate Button -->
+  <a href="https://www.zeffy.com/en-US/donation-form/donate-to-change-lives-21690" target="_blank" class="floating-donate-btn">❤ Donate</a>
+
   <!-- Top Logo Header -->
   <header>
     <img src="logo.png" alt="HEALTHIVISOR Institute Logo" class="logo">
@@ -247,15 +278,67 @@
 
   <!-- Navigation -->
   <nav>
-    <button id="btn-pillars" class="active-btn" onclick="switchPage('pillars')">Pillars</button>
-    <button id="btn-about" onclick="switchPage('about')">About Us</button>
+    <button id="btn-about" class="active-btn" onclick="switchPage('about')">About Us</button>
+    <button id="btn-pillars" onclick="switchPage('pillars')">Pillars</button>
     <button id="btn-contact" onclick="switchPage('contact')">Contact Us</button>
   </nav>
 
   <div class="container">
 
-    <!-- PAGE 1: PILLARS -->
-    <div id="pillars" class="page active">
+    <!-- PAGE 1: ABOUT US -->
+    <div id="about" class="page active">
+      <h1>About <span class="brand-h">HEALTHIVISOR</span> <span class="brand-i">Institute</span></h1>
+      <p class="subtitle">Smart technology, guided by human expertise.</p>
+      
+      <div class="nonprofit-badge">
+        A California Non Profit and exempt under IRC section 501 (c)(3)
+      </div>
+
+      <!-- Vision First -->
+      <div class="card">
+        <h3>Our Vision</h3>
+        <p>To be the trusted virtual assistant that empowers every person to navigate their lifelong well-being by themselves with clarity and confidence.</p>
+      </div>
+
+      <!-- Mission Second -->
+      <div class="card" style="margin-top: 1rem;">
+        <h3>Our Mission</h3>
+        <p>To deliver affordable, confidential, and preventive virtual health support for families. By combining advanced technology and responsible AI with qualified human oversight, we provide reliable guidance and tools that help individuals make informed choices, strengthen long-term well-being, and move toward better health outcomes that truly matter.</p>
+      </div>
+
+      <!-- Value Proposition Third -->
+      <div class="card" style="margin-top: 1rem;">
+        <h3>Our Value</h3>
+        <p>HEALTHIVISOR Institute delivers preventive, accessible, and confidential well-being support by combining responsible AI with qualified human oversight. 
+		Our platform helps individuals and families understand their health patterns, navigate everyday decisions with clarity, and stay ahead of potential concerns before they escalate. By integrating technology, education, and compassionate guidance, we make long-term well-being easier, more achievable, and more equitable for the communities we serve.</p>
+      </div>
+
+	  
+      <h2>Focus Areas & Educational Tools</h2>
+      <p>We help you understand your options through preventive, educational tools designed for daily life:</p>
+      
+      <div class="tag-container">
+        <span class="tag">AI-enabled well-being tools</span>
+        <span class="tag">Digital mental-wellness support</span>
+        <span class="tag">Preventive mental-health education</span>
+        <span class="tag">Stress-management & resilience tools</span>
+        <span class="tag">AI-guided self-reflection</span>
+        <span class="tag">Family well-being education</span>
+        <span class="tag">Wellness check-ins</span>
+        <span class="tag">Mood tracking</span>
+        <span class="tag">Guided journaling</span>
+        <span class="tag">Behavioral nudges</span>
+        <span class="tag">Mindfulness exercises</span>
+        <span class="tag">Resource navigation</span>
+      </div>
+
+      <div class="disclaimer-box">
+        <strong>Important Educational Notice:</strong> <span class="brand-h">HEALTHIVISOR</span> <span class="brand-i">Institute</span> tools are designed to be educational, supportive, preventive, and wellness-oriented. Our services and AI companions are intended to promote healthy habits and self-reflection, and are <strong>not a substitute for professional therapy or medical diagnosis</strong>.
+      </div>
+    </div>
+
+    <!-- PAGE 2: PILLARS -->
+    <div id="pillars" class="page">
       <h1><span class="brand-h">HEALTHIVISOR</span> <span class="brand-i">Institute</span></h1>
       <p class="subtitle">Clarity and confidence for lifelong well-being.</p>
 
@@ -324,59 +407,18 @@
       </div>
     </div>
 
-    <!-- PAGE 2: ABOUT US -->
-    <div id="about" class="page">
-      <h1>About <span class="brand-h">HEALTHIVISOR</span> <span class="brand-i">Institute</span></h1>
-      <p class="subtitle">Smart technology, guided by human expertise.</p>
-      
-      <div class="nonprofit-badge">
-        A California Non Profit and exempt under IRC section 501 (c)(3)
-      </div>
-
-      <!-- Vision First -->
-      <div class="card">
-        <h3>Our Vision</h3>
-        <p>To be the trusted virtual assistant that empowers every person to navigate lifelong well-being with clarity and confidence.</p>
-      </div>
-
-      <!-- Mission Second -->
-      <div class="card" style="margin-top: 1rem;">
-        <h3>Our Mission</h3>
-        <p>To deliver affordable, confidential, and preventive virtual health support for families. By combining advanced technology and responsible AI with qualified human oversight, we provide reliable guidance and tools that help individuals make informed choices, strengthen long-term well-being, and move toward better health outcomes that truly matter.</p>
-      </div>
-
-      <h2>Focus Areas & Educational Tools</h2>
-      <p>We help you understand your options through preventive, educational tools designed for daily life:</p>
-      
-      <div class="tag-container">
-        <span class="tag">AI-enabled well-being tools</span>
-        <span class="tag">Digital mental-wellness support</span>
-        <span class="tag">Preventive mental-health education</span>
-        <span class="tag">Stress-management & resilience tools</span>
-        <span class="tag">AI-guided self-reflection</span>
-        <span class="tag">Family well-being education</span>
-        <span class="tag">Wellness check-ins</span>
-        <span class="tag">Mood tracking</span>
-        <span class="tag">Guided journaling</span>
-        <span class="tag">Behavioral nudges</span>
-        <span class="tag">Mindfulness exercises</span>
-        <span class="tag">Resource navigation</span>
-      </div>
-
-      <div class="disclaimer-box">
-        <strong>Important Educational Notice:</strong> <span class="brand-h">HEALTHIVISOR</span> <span class="brand-i">Institute</span> tools are designed to be educational, supportive, preventive, and wellness-oriented. Our services and AI companions are intended to promote healthy habits and self-reflection, and are <strong>not a substitute for professional therapy or medical diagnosis</strong>.
-      </div>
-    </div>
-
     <!-- PAGE 3: CONTACT US -->
     <div id="contact" class="page">
       <h1>Contact Us</h1>
-      <p class="subtitle">Your well-being is a lifelong path — we walk with you.</p>
+      <p class="subtitle">Your well-being is a lifelong path — we walk with you. </p>
 
       <div class="contact-card">
         <h2>Get in Touch</h2>
         <p>For inquiries, community partnerships, or information about our educational tools, please reach out to us via email:</p>
         <a href="mailto:contact@healthivisor.org" class="email-display">contact@healthivisor.org</a>
+		<p>+1-408-763-3983</p>
+		<p>EIN: 42-3579514</p>
+		
       </div>
     </div>
 
